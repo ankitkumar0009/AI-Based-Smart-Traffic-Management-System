@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased bg-gray-50 text-gray-900 dark:bg-dark dark:text-gray-100 font-sans transition-colors duration-300;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-slate-700 rounded-full hover:bg-gray-400 dark:hover:bg-slate-600 transition-colors;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 dark:bg-secondary-dark/60 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-glass;
+  }
+  .glass-panel {
+    @apply bg-white/50 dark:bg-secondary/40 backdrop-blur-lg border border-white/20 dark:border-white/5 shadow-lg;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+}
