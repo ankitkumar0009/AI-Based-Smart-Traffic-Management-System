@@ -7,7 +7,7 @@ const Reports = () => {
         try {
             toast.info(`Generating ${format.toUpperCase()} report...`);
             
-            const response = await axios.get(`http://localhost:5000/api/analytics/export?format=${format}`, {
+            const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}`/api/analytics/export?format=${format}`, {
                 responseType: 'blob', // Important for file downloads
             });
             

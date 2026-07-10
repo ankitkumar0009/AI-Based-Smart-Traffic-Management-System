@@ -29,7 +29,7 @@ const AIPredictions = () => {
 
     useEffect(() => {
         // Fetch anomalies
-        axios.get('http://localhost:5000/api/traffic/anomalies', {
+        axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}`/api/traffic/anomalies', {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         })
         .then(res => setAnomalies(res.data.anomalies))

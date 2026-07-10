@@ -13,7 +13,7 @@ export const SocketProvider = ({ children }) => {
     const [aiPredictions, setAiPredictions] = useState([]);
 
     useEffect(() => {
-        const newSocket = io('http://localhost:5000', {
+        const newSocket = io(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}`', {
             reconnection: true,
             reconnectionDelay: 1000,
             reconnectionDelayMax: 5000,

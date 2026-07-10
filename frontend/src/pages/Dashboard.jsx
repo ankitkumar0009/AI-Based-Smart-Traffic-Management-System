@@ -13,7 +13,7 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const res = await axios.get('http://localhost:5000/api/analytics');
+                const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}`/api/analytics');
                 setStats(res.data);
             } catch (error) {
                 console.error('Failed to fetch stats', error);
